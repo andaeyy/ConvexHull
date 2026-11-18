@@ -43,8 +43,8 @@ public class SortByY {
      * Use a.x(), a.y(), b.x(), b.y() to get the coordinates.
      */
     public static int compareByY(Point2D a, Point2D b) {
-        // TODO 1a: replace this line with your four steps
-        return 0;
+        if (a.y() == b.y()) return a.x() > b.x()? 1 : -1;
+        return a.y() > b.y()? 1: -1;
     }
 
     /**
@@ -76,7 +76,15 @@ public class SortByY {
      *   ( | marks the boundary: everything left of it is in its final spot )
      */
     public static void selectionSortByY(Point2D[] pts) {
-        // TODO 1b: write selection sort here
+        for (int i = 0; i < pts.length; i++){
+            int min = i;
+            for (int j = i; j < pts.length; j++){
+                if (compareByY(pts[min],pts[j]) > 0){
+                    min = j;
+                }
+            }
+            exch(pts,i,min);
+        }
 
 
 

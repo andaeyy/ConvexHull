@@ -70,8 +70,11 @@ public class SortByPolarAngle {
      * degrees. In that half-circle, "left turn" always means "bigger angle".
      */
     public static int compareByPolarAngle(Point2D p, Point2D a, Point2D b) {
-        // TODO 2a: replace this line with your four steps
-        return 0;
+        int turn = Point2D.ccw(p,a,b);
+        if (turn == +1) return -1;
+        if (turn == -1) return +1;
+        if (p.distanceSquaredTo(a) < p.distanceSquaredTo(b)) return -1;
+        return +1;
     }
 
     /**
@@ -107,10 +110,13 @@ public class SortByPolarAngle {
      *   done!   the beam order: B, D, E, C, A
      */
     public static void insertionSortByPolarAngle(Point2D[] pts, Point2D p) {
-        // TODO 2b: write insertion sort here
-
-
-
+        for (int i = 1; i < pts.length; i++){
+            int j = i;
+            while (j > 1 && compareByPolarAngle(p,pts[j],pts[j-1]) < 0){
+                exch(pts,j,j-1);
+                j--;
+            }
+        }
     }
 
     /** Swap pts[i] and pts[j]. (Given -- use it!) */
